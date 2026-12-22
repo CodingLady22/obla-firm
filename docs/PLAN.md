@@ -1,6 +1,6 @@
 # Build plan
 
-Do one step at a time. Commit after each. Tick the box when its check passes.
+Do one step at a time. Create a new branch, commit and create a pull request after each step. Tick the box when its check passes.
 
 - [ ] **1. Setup.** Create the Astro project in this folder without overwriting `AGENTS.md`, `CLAUDE.md`, `docs/`, `content/` or `src/content.config.ts`. Add Tailwind, design tokens, fonts and `src/config/site.ts`.
   *Check: build passes and the tokens show on a blank page.*
