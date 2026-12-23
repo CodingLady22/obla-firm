@@ -37,3 +37,19 @@ export async function getNews() {
     (a, b) => b.data.date.getTime() - a.data.date.getTime(),
   );
 }
+
+// ---- Gallery (content/gallery/gallery.json) ------------------------------
+import { z } from "astro/zod";
+import galleryJson from "../../content/gallery/gallery.json";
+
+const galleryItem = z.object({
+  type: z.enum(["image", "video"]),
+  src: z.string().min(1),
+  alt: z.string().min(1),
+  caption: z.string(),
+});
+
+/** A mistake in gallery.json stops the build, so it never reaches the site. */
+export function getGallery() {
+  return z.array(galleryItem).parse(galleryJson);
+}

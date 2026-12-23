@@ -1,7 +1,7 @@
 ---
 // TEMPORARY page used to check the design tokens in step 1.
 // It is replaced by the real home page in the "home" step.
-import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
 import { site } from "../config/site";
 import { getPracticeAreas, getPracticeAreasWithDetail, getTeam, getNews } from "../lib/content";
 
@@ -23,15 +23,8 @@ const swatches = [
   ["white", "bg-white text-navy border border-slate/30"],
 ];
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>{site.name}</title>
-  </head>
-  <body class="mx-auto max-w-page p-6">
+<Layout>
+  <div class="mx-auto max-w-page p-6">
     <h1 class="text-4xl">{site.name}</h1>
     <p class="text-slate">{site.tagline}</p>
     <hr class="my-4 h-px border-0 bg-gold" />
@@ -45,5 +38,5 @@ const swatches = [
       {Object.entries(counts).map(([k, v]) => <li>{k}: <strong>{v}</strong></li>)}
     </ul>
     <div class="mt-6 bg-navy p-4"><span class="text-gold">Gold text on navy</span></div>
-  </body>
-</html>
+    </div>
+</Layout>
