@@ -1,0 +1,12 @@
+---
+// Page title block: navy band, gold rule, optional intro line.
+interface Props { title: string; intro?: string }
+const { title, intro } = Astro.props;
+---
+<section class="bg-navy text-white">
+  <div class="mx-auto max-w-page px-5 py-12 md:px-8 md:py-16">
+    <h1 class="text-4xl !text-white md:text-5xl">{title}</h1>
+    <hr class="my-5 h-px w-16 border-0 bg-gold" />
+    {intro && <p class="max-w-prose text-lg text-white/90">{intro}</p>}
+  </div>
+</section>

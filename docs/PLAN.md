@@ -8,7 +8,7 @@ Do one step at a time. Create a new branch, commit and create a pull request aft
   *Check: 13 practice areas (10 with detail) and 7 team members load. A broken file fails the build.*
 - [x] **3. Layout.** Header, mobile menu, footer, 404.
   *Check: the menu works by keyboard, and `null` values leave no empty gaps.*
-- [ ] **4. Text pages.** About, practice areas, team.
+- [x] **4. Text pages.** About, practice areas, team.
   *Check: every page renders, and no `[` or `]` placeholder text shows on the site.*
 - [ ] **5. Home.**
   *Check: looks right at 375px, 768px and 1280px.*

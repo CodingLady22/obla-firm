@@ -1,0 +1,27 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import { getPracticeAreas } from "../../lib/content";
+
+const areas = await getPracticeAreas();
+---
+<Layout title="Practice Areas" description="The areas of law in which Obla & Co. advises and represents clients.">
+  <PageHeading title="Practice Areas" />
+  <section class="mx-auto max-w-page px-5 py-12 md:px-8 md:py-16">
+    <ul class="grid gap-x-12 md:grid-cols-2">
+      {areas.map((a) => (
+        <li class="border-t border-navy/20 py-6">
+          <h2 class="text-2xl">
+            {a.data.hasDetail ? (
+              <a href={`/practice-areas/${a.id}/`} class="text-navy no-underline hover:text-blue hover:underline">{a.data.title}</a>
+            ) : a.data.title}
+          </h2>
+          <p class="mt-2 max-w-prose text-slate">{a.data.summary}</p>
+          {a.data.hasDetail && (
+            <p class="mt-3"><a href={`/practice-areas/${a.id}/`} class="font-semibold">Read more<span class="sr-only"> about {a.data.title}</span></a></p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

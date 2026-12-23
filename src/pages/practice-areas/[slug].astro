@@ -1,0 +1,21 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import { render } from "astro:content";
+import { getPracticeAreasWithDetail } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const areas = await getPracticeAreasWithDetail();
+  return areas.map((area) => ({ params: { slug: area.id }, props: { area } }));
+}
+
+const { area } = Astro.props;
+const { Content } = await render(area);
+---
+<Layout title={area.data.title} description={area.data.summary}>
+  <PageHeading title={area.data.title} />
+  <section class="mx-auto max-w-page px-5 py-12 md:px-8 md:py-16">
+    <div class="prose-content"><Content /></div>
+    <p class="mt-12"><a href="/practice-areas/" class="font-semibold">&larr; All practice areas</a></p>
+  </section>
+</Layout>

@@ -1,0 +1,22 @@
+---
+// One person on the team page: 4:5 photo (or initials on navy), name, postnominals, role.
+import type { CollectionEntry } from "astro:content";
+interface Props { person: CollectionEntry<"team">; large?: boolean }
+const { person, large = false } = Astro.props;
+const { name, postnominals, role, photo } = person.data;
+const titles = new Set(["chief", "mr", "mrs", "ms", "dr", "barr", "barr."]);
+const words = name.split(/\s+/).filter((w) => !titles.has(w.toLowerCase()));
+const initials = ((words[0]?.[0] ?? "") + (words.length > 1 ? words[words.length - 1][0] : "")).toUpperCase();
+---
+<a href={`/team/${person.id}/`} class="group block no-underline">
+  <div class="aspect-[4/5] overflow-hidden rounded-sm bg-navy">
+    {photo ? (
+      <img src={photo} alt={name} width="800" height="1000" loading="lazy" class="h-full w-full object-cover" />
+    ) : (
+      <div class="flex h-full w-full items-center justify-center font-serif text-6xl text-gold" aria-hidden="true">{initials}</div>
+    )}
+  </div>
+  <h2 class:list={["mt-4 font-serif font-semibold text-navy group-hover:text-blue group-hover:underline", large ? "text-3xl" : "text-xl"]}>{name}</h2>
+  {postnominals && <p class="text-sm font-semibold text-gold-dark">{postnominals}</p>}
+  <p class="text-slate">{role}</p>
+</a>
