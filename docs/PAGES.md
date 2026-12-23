@@ -21,7 +21,7 @@ Footer: logo, address, contact details, social links, main links, privacy link, 
 
 ## Home, in this order
 
-1. Hero: firm name, tagline, first sentence of `about.md`, buttons "Book an appointment" and "Practice areas".
+1. Hero: firm name, tagline, buttons "Book an appointment" and "Practice areas".
 2. Short introduction from `about.md`, with "Established 1985".
 3. Practice areas: titles of all 13. Do not pick favourites, because the client did not name any.
 4. Managing Partner: name, role, photo, first paragraph, link to profile.
