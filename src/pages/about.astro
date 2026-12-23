@@ -1,0 +1,15 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import { render } from "astro:content";
+import { getAbout } from "../lib/content";
+
+const about = await getAbout();
+const { Content } = await render(about);
+---
+<Layout title={about.data.title} description={about.data.tagline}>
+  <PageHeading title={about.data.title} intro={about.data.tagline} />
+  <section class="mx-auto max-w-page px-5 py-12 md:px-8 md:py-16">
+    <div class="prose-content"><Content /></div>
+  </section>
+</Layout>

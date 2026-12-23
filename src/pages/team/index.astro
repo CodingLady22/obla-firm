@@ -1,0 +1,17 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import TeamCard from "../../components/TeamCard.astro";
+import { getTeam } from "../../lib/content";
+
+const [lead, ...others] = await getTeam();
+---
+<Layout title="Our Team" description="The partners and counsel of Obla & Co.">
+  <PageHeading title="Our Team" />
+  <section class="mx-auto max-w-page px-5 py-12 md:px-8 md:py-16">
+    <div class="max-w-xs md:max-w-sm"><TeamCard person={lead} large /></div>
+    <ul class="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {others.map((p) => <li><TeamCard person={p} /></li>)}
+    </ul>
+  </section>
+</Layout>

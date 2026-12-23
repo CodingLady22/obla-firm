@@ -1,0 +1,48 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getTeam } from "../../lib/content";
+import { renderSections } from "../../lib/markdown";
+
+export async function getStaticPaths() {
+  const team = await getTeam();
+  return team.map((person) => ({ params: { slug: person.id }, props: { person } }));
+}
+
+const { person } = Astro.props;
+const { name, postnominals, role, photo } = person.data;
+const { intro, sections } = await renderSections(person);
+---
+<Layout title={name} description={`${name}${postnominals ? `, ${postnominals}` : ""}, ${role} at Obla & Co.`}>
+  <section class="bg-navy text-white">
+    <div class="mx-auto max-w-page px-5 py-12 md:px-8 md:py-16">
+      <h1 class="text-4xl !text-white md:text-5xl">{name}</h1>
+      {postnominals && <p class="mt-2 font-semibold text-gold">{postnominals}</p>}
+      <hr class="my-5 h-px w-16 border-0 bg-gold" />
+      <p class="text-lg text-white/90">{role}</p>
+    </div>
+  </section>
+  <section class="mx-auto max-w-page px-5 py-12 md:px-8 md:py-16">
+    <div class="grid gap-10 md:grid-cols-[18rem_1fr]">
+      {photo && (
+        <div class="aspect-[4/5] max-w-xs self-start overflow-hidden rounded-sm bg-navy md:max-w-none">
+          <img src={photo} alt={name} width="800" height="1000" class="h-full w-full object-cover" />
+        </div>
+      )}
+      <div class:list={[!photo && "md:col-span-2"]}>
+        {intro && <div class="prose-content" set:html={intro} />}
+        <div class:list={["max-w-[70ch]", intro && "mt-8"]}>
+          {sections.map((s, i) => (
+            <details open={i === 0} class="group border-t border-navy/20 last:border-b">
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 py-3 font-serif text-xl font-semibold text-navy hover:text-blue">
+                {s.title}
+                <span aria-hidden="true" class="text-gold-dark transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <div class="prose-content pb-6" set:html={s.html} />
+            </details>
+          ))}
+        </div>
+        <p class="mt-10"><a href="/team/" class="font-semibold">&larr; All team members</a></p>
+      </div>
+    </div>
+  </section>
+</Layout>
