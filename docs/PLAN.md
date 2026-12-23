@@ -2,7 +2,7 @@
 
 Do one step at a time. Create a new branch, commit and create a pull request after each step. Tick the box when its check passes.
 
-- [ ] **1. Setup.** Create the Astro project in this folder without overwriting `AGENTS.md`, `CLAUDE.md`, `docs/`, `content/` or `src/content.config.ts`. Add Tailwind, design tokens, fonts and `src/config/site.ts`.
+- [x] **1. Setup.** Create the Astro project in this folder without overwriting `AGENTS.md`, `CLAUDE.md`, `docs/`, `content/` or `src/content.config.ts`. Add Tailwind, design tokens, fonts and `src/config/site.ts`.
   *Check: build passes and the tokens show on a blank page.*
 - [ ] **2. Content.** Load all collections. The schema already exists.
   *Check: 13 practice areas (10 with detail) and 7 team members load. A broken file fails the build.*

@@ -1,2 +1,8 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.netlify/
+.DS_Store
 .claude/settings.local.json
-node_modules
