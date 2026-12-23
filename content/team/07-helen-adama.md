@@ -1,10 +1,13 @@
 ---
+# CLIENT: edit the lines below to change this person's card (name, role, order on the page, photo).
+# The profile text is everything under the second ---. Use ## for each new section heading.
+# photo: put the picture in public/images/team/ and write its path, or write null to show initials instead.
 name: "Helen Ojima Adama"
 postnominals: ""
 role: "Associate"
 slug: "helen-adama"
 order: 7
-photo: null
+photo: "/images/team/helen-adama.jpg"
 source: "Client PDF pages 36-39"
 ---
 

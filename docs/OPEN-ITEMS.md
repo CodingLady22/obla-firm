@@ -36,6 +36,7 @@ When an answer arrives, update `src/config/site.ts` or `content/`, then delete t
 | Item | What the site does now |
 |---|---|
 | Address spelling, read from handwriting | Uses the version in `BRIEF.md` |
+| **Team names, roles and postnominals differ between `PAGES.md` and the content files.** Roles: `PAGES.md` says "Associate Counsel" for Elaigwu, Attah and Adama, and "NYSC Associate" for Mary Agaba; `content/` says "Associate". Postnominals: `PAGES.md` has ESQ for Joseph Obla, Elaigwu, Adama and Agaba, "ESQ, AICMC" for Attah, and no KSC for Egwuagu; `content/` has none of these except Egwuagu's "FCIArb, KSC". Name order also differs (e.g. "Attah Gideon Agbese" vs "Gideon Agbese Attah") | Site shows `content/` as it is. Maye will confirm and update the frontmatter |
 | **Joseph Obla's profile** still had template brackets, such as "[corporations, governments, individuals, etc.]" | Uses a tidied version with no new facts. The original is in `docs/source/` |
 | **"Proven Track Record"** bullet under Fundamental Rights: "We have successfully secured favorable outcomes in fundamental rights enforcement claims across various forums, including national courts and tribunals." It may break the rule on success claims | Removed |
 | Named cases and companies (Halliburton, Siemens, Shell, Julius Berger and others) in the Obla and Egwuagu profiles | Published as supplied |

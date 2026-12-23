@@ -1,4 +1,6 @@
 ---
+# CLIENT: title, summary and order appear on the Practice Areas page. The text below the second --- is the detail page.
+# hasDetail: true gives the area its own page. false shows only the title and summary, with no link.
 title: "International Trade and Maritime Law"
 slug: "international-trade-maritime"
 order: 4
