@@ -2,7 +2,7 @@
 
 # Memory: project state
 
-Last updated: 2026-12-24
+Last updated: 2026-12-24 (after the layout step)
 
 ## Workflow agreed with Maye
 
@@ -17,7 +17,9 @@ Last updated: 2026-12-24
 - PR template: `.github/pull_request_template.md`.
 - Step 1 Setup, merged (PR #1): Astro 7.5.3, Tailwind 4.3.5 (tokens in `src/styles/global.css`), TypeScript 6, sitemap, `@astrojs/check`, Source Serif 4 and Source Sans 3 via `@fontsource`, `astro.config.mjs`, `src/config/site.ts`.
 - Step 2 Content, branch `content`, confirmed by Maye: all four collections load (13 practice areas, 10 with detail; 7 team members; 0 news). `src/lib/content.ts` has the helpers (`getAbout`, `getPracticeAreas`, `getPracticeAreasWithDetail`, `getTeam`, `getManagingPartner`, `getNews`); pages should use them. Team `photo` fields set. "CLIENT" comments added to the frontmatter of every team and practice-area file. `content/README.md` is the plain-language guide for the firm. A broken file fails the build (tested).
-- The temporary `src/pages/index.astro` (swatches and content counts) is replaced in the `home` step.
+- Step 3 Layout, branch `layout`, confirmed by Maye: `src/layouts/Layout.astro` (head tags, skip link, `noindex` prop), `src/components/Header.astro` (mobile menu with button, Escape closes and returns focus; menu stays open without JS), `src/components/Footer.astro`, `src/pages/404.astro`. News and Gallery links show only when there is a post or a gallery item. `getGallery()` in `src/lib/content.ts` validates `gallery.json` with zod, so a bad file fails the build.
+- Footer layout (Maye's request): two sections, stacked on phones, side by side from 768px, firm details at the left edge and links at the right edge on desktop. Page links fill down in stacks of 3 (`grid-flow-col grid-rows-3`). Social links sit next to the Pages links once added.
+- The temporary `src/pages/index.astro` (swatches and content counts, now wrapped in Layout) is replaced in the `home` step.
 
 ## Decisions
 
@@ -31,7 +33,7 @@ Last updated: 2026-12-24
 
 - Astro 7 needs Node 22.23.4 or newer. The machine now has Node 26.15.1. Set the Node version in `netlify.toml` in the preview step.
 - `npm audit` flags `svgo` and its dependencies via Astro. The suggested fix would downgrade Astro to 5, so it was left alone. It is build-time only.
-- Headless Chrome will not go narrower than about 500px, so check 375px in a real browser (`npm run dev`).
+- Headless Chrome will not go narrower than about 500px, so check 375px in a real browser (`npm run dev`). Real interaction tests can be driven with Chrome's DevTools protocol (`--remote-debugging-port`) from a Node script in the scratchpad, with no new dependency. Synthetic Enter keypresses do not click buttons there; click or test by hand.
 - The build warns "No files found" for `content/news`. That is expected until there is a post.
 - `MESSAGE-FOR-VICTOR.md` was deleted by Maye. It was not part of this project.
 
@@ -42,7 +44,7 @@ Last updated: 2026-12-24
 
 ## Next
 
-Step 3, Layout, on a new branch `layout`: header, mobile menu (keyboard accessible), footer, 404. Hide News and Gallery menu links while empty. `null` values in `site.ts` must leave no gaps. Add "CLIENT" comments where the firm edits anything new.
+Step 4, Text pages, on a new branch `text-pages` (after `git pull` on `main`): `/about`, `/practice-areas`, `/practice-areas/[slug]` (only the 10 with `hasDetail: true`), `/team`, `/team/[slug]` (opening paragraphs visible, each `##` section a native `<details>`, first one open). Use the helpers in `src/lib/content.ts` and `Layout.astro`. Team card: 4:5 photo, initials on navy if no photo. Check: every page renders and no `[` or `]` placeholder text shows on the site. Render the markdown as it is.
 
 ## Open questions
 
