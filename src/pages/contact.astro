@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { site } from "../config/site";
+
+const { street, area, city, country } = site.address;
+---
+<Layout title="Contact" description={`Contact ${site.name} in ${city}, ${country}.`}>
+  <PageHeading title="Contact" />
+  <section class="mx-auto grid max-w-page gap-12 px-5 py-12 md:grid-cols-[1fr_1.5fr] md:px-8 md:py-16">
+    <div>
+      <h2 class="text-2xl">Our office</h2>
+      <hr class="my-4 h-px w-16 border-0 bg-gold" />
+      <address class="not-italic">
+        {street}, {area}<br />{city}, {country}
+        {site.phone && <><br /><a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></>}
+        {site.email && <><br /><a href={`mailto:${site.email}`}>{site.email}</a></>}
+      </address>
+      <p class="mt-6">
+        To arrange a meeting, <a href="/book/" class="font-semibold">request an appointment</a>.
+      </p>
+    </div>
+    <div>
+      <h2 class="text-2xl">Send a message</h2>
+      <hr class="my-4 h-px w-16 border-0 bg-gold" />
+      <ContactForm />
+    </div>
+  </section>
+</Layout>

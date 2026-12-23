@@ -1,0 +1,12 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import AppointmentForm from "../components/AppointmentForm.astro";
+import { site } from "../config/site";
+---
+<Layout title="Book an appointment" description={`Request an appointment with ${site.name}. The firm will contact you to confirm a time.`}>
+  <PageHeading title="Book an appointment" intro="Tell us when you would like to meet. This is a request: the firm will contact you to confirm a time." />
+  <section class="mx-auto max-w-page px-5 py-12 md:px-8 md:py-16">
+    <div class="max-w-2xl"><AppointmentForm /></div>
+  </section>
+</Layout>
