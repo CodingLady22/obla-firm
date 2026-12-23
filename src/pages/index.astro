@@ -17,9 +17,6 @@ const firstParagraph = (body: string | undefined) =>
   (body ?? "").split(/\n\s*\n/).map((p) => p.trim()).find((p) => p && !p.startsWith("#")) ?? "";
 
 const aboutIntro = firstParagraph(about.body);
-// First sentence. "Co." holds a full stop, so it is protected while splitting.
-const heroSentence =
-  aboutIntro.replace("Co.", "Co\u0000").split(/(?<=\.)\s/)[0].replace("\u0000", ".");
 const partnerIntro = firstParagraph(partner.body);
 
 const { street, area, city, country } = site.address;
@@ -33,7 +30,6 @@ const formatDate = (d: Date) =>
       <h1 class="text-5xl !text-white md:text-6xl">{site.name}</h1>
       <hr class="my-6 h-px w-24 border-0 bg-gold" />
       <p class="font-serif text-2xl text-gold md:text-3xl">{about.data.tagline}</p>
-      <p class="mt-6 max-w-prose text-lg text-white/90">{heroSentence}</p>
       <div class="mt-10 flex flex-col gap-4 sm:flex-row">
         <a href="/book/" class="inline-flex min-h-11 items-center justify-center rounded-sm bg-gold px-6 font-semibold text-navy no-underline hover:bg-white">Book an appointment</a>
         <a href="/practice-areas/" class="inline-flex min-h-11 items-center justify-center rounded-sm border border-white px-6 font-semibold text-white no-underline hover:bg-white hover:text-navy">Practice areas</a>
