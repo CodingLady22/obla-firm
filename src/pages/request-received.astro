@@ -1,0 +1,12 @@
+---
+// Shown after the appointment form is sent. Kept out of search engines and the sitemap.
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+---
+<Layout title="Request received" noindex>
+  <PageHeading title="Request received" />
+  <section class="mx-auto max-w-page px-5 py-12 md:px-8 md:py-16">
+    <p class="max-w-prose text-lg">We have received your request. The firm will contact you to confirm a time.</p>
+    <p class="mt-6"><a href="/" class="font-semibold">&larr; Back to the home page</a></p>
+  </section>
+</Layout>

@@ -12,7 +12,7 @@ Do one step at a time. Create a new branch, commit and create a pull request aft
   *Check: every page renders, and no `[` or `]` placeholder text shows on the site.*
 - [x] **5. Home.**
   *Check: looks right at 375px, 768px and 1280px.*
-- [ ] **6. Forms.** Contact and appointment.
+- [x] **6. Forms.** Contact and appointment.
   *Check: required fields and past dates are blocked. Sending can be tested only on Netlify, in step 9.*
 - [ ] **7. News, gallery, map, privacy.**
   *Check: empty news and gallery stay out of the menu.*
