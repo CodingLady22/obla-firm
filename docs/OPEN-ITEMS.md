@@ -25,6 +25,12 @@ When an answer arrives, update `src/config/site.ts` or `content/`, then delete t
 | Is an appointment request form enough? Maye is asking | Build the request form |
 | Office hours for appointments | Monday to Friday, morning or afternoon |
 
+## Suggestion for Victor
+
+| Item | Suggestion |
+|---|---|
+| **How will the firm update the site?** They are not familiar with GitHub, and editing Markdown and JSON files is hard for non-technical staff | Offer a small CMS (content management system), such as Decap CMS. It is a page at `/admin` where the firm signs in, edits team, practice areas, news and gallery through simple forms, and presses Publish. Behind the scenes it saves to the same Markdown files and Netlify rebuilds the site, so there is still no database or server. It needs Maye's approval first (it is out of scope in `AGENTS.md`), a new dependency or script, and a login set up through Netlify. Until then the default is: we update the files, with a plain-language `content/README.md` for guidance. |
+
 ## Client to confirm
 
 | Item | What the site does now |
