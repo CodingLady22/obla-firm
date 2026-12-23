@@ -2,7 +2,7 @@
 
 # Memory: project state
 
-Last updated: 2026-12-24 (after the layout step)
+Last updated: 2026-12-24 (after the text-pages step)
 
 ## Workflow agreed with Maye
 
@@ -19,6 +19,7 @@ Last updated: 2026-12-24 (after the layout step)
 - Step 2 Content, branch `content`, confirmed by Maye: all four collections load (13 practice areas, 10 with detail; 7 team members; 0 news). `src/lib/content.ts` has the helpers (`getAbout`, `getPracticeAreas`, `getPracticeAreasWithDetail`, `getTeam`, `getManagingPartner`, `getNews`); pages should use them. Team `photo` fields set. "CLIENT" comments added to the frontmatter of every team and practice-area file. `content/README.md` is the plain-language guide for the firm. A broken file fails the build (tested).
 - Step 3 Layout, branch `layout`, confirmed by Maye: `src/layouts/Layout.astro` (head tags, skip link, `noindex` prop), `src/components/Header.astro` (mobile menu with button, Escape closes and returns focus; menu stays open without JS), `src/components/Footer.astro`, `src/pages/404.astro`. News and Gallery links show only when there is a post or a gallery item. `getGallery()` in `src/lib/content.ts` validates `gallery.json` with zod, so a bad file fails the build.
 - Footer layout (Maye's request): two sections, stacked on phones, side by side from 768px, firm details at the left edge and links at the right edge on desktop. Page links fill down in stacks of 3 (`grid-flow-col grid-rows-3`). Social links sit next to the Pages links once added.
+- Step 4 Text pages, branch `text-pages`, confirmed by Maye, PR opened: `/about`, `/practice-areas`, `/practice-areas/[slug]` (10 detail areas), `/team`, `/team/[slug]`. New files: `src/lib/markdown.ts` (`renderSections` splits a team profile at each `##` using Astro's experimental `AstroContainer`, with no new dependency; a `<!--start-->` marker handles profiles that begin with `##`, such as Joseph Obla), `src/components/PageHeading.astro` (navy title band), `src/components/TeamCard.astro` (4:5 photo or initials on navy), and a `.prose-content` style in `global.css` for text from `content/`. Checked: `astro check` 0 errors, build passes (22 pages), no `[`/`]` text on the pages, `<details>` counts match the `##` counts, one open per profile. Seen at 1280px and 500px only.
 - The temporary `src/pages/index.astro` (swatches and content counts, now wrapped in Layout) is replaced in the `home` step.
 
 ## Decisions
@@ -44,7 +45,7 @@ Last updated: 2026-12-24 (after the layout step)
 
 ## Next
 
-Step 4, Text pages, on a new branch `text-pages` (after `git pull` on `main`): `/about`, `/practice-areas`, `/practice-areas/[slug]` (only the 10 with `hasDetail: true`), `/team`, `/team/[slug]` (opening paragraphs visible, each `##` section a native `<details>`, first one open). Use the helpers in `src/lib/content.ts` and `Layout.astro`. Team card: 4:5 photo, initials on navy if no photo. Check: every page renders and no `[` or `]` placeholder text shows on the site. Render the markdown as it is.
+After the `text-pages` PR is merged: `git pull` on `main`, then Step 5, Home, on a new branch `home`. Replace the temporary `src/pages/index.astro`. Sections in order (see `docs/PAGES.md`): hero (name, tagline, first sentence of `about.md`, buttons "Book an appointment" and "Practice areas"), short introduction with "Established 1985", titles of all 13 practice areas, Managing Partner (use `getManagingPartner()`), latest 3 news (hidden when there are none), contact strip. The hero uses type, colour and thin gold lines only. Check: looks right at 375px, 768px and 1280px. `/contact` and `/book` do not exist yet (steps 6 and 7), so the links to them 404 until then.
 
 ## Open questions
 
