@@ -55,7 +55,8 @@ const year = new Date().getFullYear();
     <div class="flex flex-col gap-10 sm:flex-row sm:gap-16">
     <nav aria-label="Footer">
       <p class="font-semibold text-gold">Pages</p>
-      <ul class="mt-2">
+      <!-- Links fill down in stacks of 3, then start a new column. -->
+      <ul class="mt-2 grid grid-flow-col grid-rows-3 gap-x-10">
         {links.map((l) => (
           <li><a class="inline-flex min-h-11 items-center text-white" href={l.href}>{l.label}</a></li>
         ))}
