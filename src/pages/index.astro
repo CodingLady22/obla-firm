@@ -3,6 +3,15 @@
 // It is replaced by the real home page in the "home" step.
 import "../styles/global.css";
 import { site } from "../config/site";
+import { getPracticeAreas, getPracticeAreasWithDetail, getTeam, getNews } from "../lib/content";
+
+// TEMPORARY content check (step 2). Removed in the home step.
+const counts = {
+  "practice areas": (await getPracticeAreas()).length,
+  "with a detail page": (await getPracticeAreasWithDetail()).length,
+  "team members": (await getTeam()).length,
+  "news posts": (await getNews()).length,
+};
 
 const swatches = [
   ["navy", "bg-navy text-white"],
@@ -31,6 +40,9 @@ const swatches = [
       {swatches.map(([name, cls]) => (
         <li class={`rounded-sm p-4 ${cls}`}>{name}</li>
       ))}
+    </ul>
+    <ul class="mt-6">
+      {Object.entries(counts).map(([k, v]) => <li>{k}: <strong>{v}</strong></li>)}
     </ul>
     <div class="mt-6 bg-navy p-4"><span class="text-gold">Gold text on navy</span></div>
   </body>
